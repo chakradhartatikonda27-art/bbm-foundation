@@ -52,7 +52,7 @@ export default async function AboutPage() {
       <section 
         className="relative py-20 flex items-center justify-center text-white bg-cover bg-center -mt-20 pt-36"
         style={{ 
-          backgroundImage: "linear-gradient(to bottom, rgba(17, 66, 39, 0.65), rgba(17, 66, 39, 0.88)), url('https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg')"
+          backgroundImage: "linear-gradient(to bottom, rgba(17, 66, 39, 0.65), rgba(17, 66, 39, 0.88)), url('/real-photos/bbm-community-prayer-meal.jpg')"
         }}
         aria-label="About Page Header"
       >
@@ -97,8 +97,8 @@ export default async function AboutPage() {
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden shadow-lg border border-slate-200 p-2 bg-slate-900 aspect-[4/3]">
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg"
-                alt="Teacher leading an adopted elementary school classroom in Andhra Pradesh"
+                src="/real-photos/bbm-foundation-leadership-conclave.jpg"
+                alt="BBM Foundation Leadership and Community Gathering"
                 className="w-full h-full object-cover rounded-2xl"
               />
             </div>

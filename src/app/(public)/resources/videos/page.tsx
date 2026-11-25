@@ -15,18 +15,18 @@ export default async function VideosPage() {
   });
 
   const defaultVideos = [
-    { title: "Refresh Camps Summer Highlights 2026", duration: "12:45", img: "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg", linkUrl: "#" },
-    { title: "Servant Leadership in Child Advocacy", duration: "18:20", img: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg", linkUrl: "#" },
-    { title: "Community Reunification in South India", duration: "09:30", img: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg", linkUrl: "#" },
+    { title: "BBM Foundation Annual Fellowship & Community Highlights", duration: "12:45", img: "/real-photos/bbm-community-annual-celebration.jpg", linkUrl: "#" },
+    { title: "Servant Leadership & Foundation Conclave in Hyderabad", duration: "18:20", img: "/real-photos/bbm-foundation-leadership-conclave.jpg", linkUrl: "#" },
+    { title: "Swarna Nandi State Awards 2026 Ceremony", duration: "09:30", img: "/real-photos/bbm-swarna-nandi-award-2026.jpg", linkUrl: "#" },
   ];
 
   const videoList = dbResources.length > 0
     ? dbResources.map((r, idx) => {
         const isUrl = r.description?.startsWith("http://") || r.description?.startsWith("https://") || r.description?.startsWith("/uploads/");
         const defaultImgs = [
-          "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg",
-          "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
-          "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg"
+          "/real-photos/bbm-community-annual-celebration.jpg",
+          "/real-photos/bbm-foundation-leadership-conclave.jpg",
+          "/real-photos/bbm-swarna-nandi-award-2026.jpg"
         ];
         return {
           title: r.title,

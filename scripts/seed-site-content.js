@@ -30,7 +30,7 @@ const siteContentData = [
       primaryCtaLink: "/donate",
       secondaryCtaText: "Explore Our Work",
       secondaryCtaLink: "/our-work",
-      backgroundImage: "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg"
+      backgroundImage: "/real-photos/bbm-community-prayer-meal.jpg"
     })
   },
   {
@@ -44,21 +44,21 @@ const siteContentData = [
           bullets: "Family-strengthening programs, Tribal child welfare, Hope groups, Educational initiatives",
           buttonText: "I want to act right now",
           link: "/get-involved",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg"
+          imageUrl: "/real-photos/bbm-child-literacy-program.jpg"
         },
         {
           title: "Making A Measurable Difference",
           bullets: "Field survey in tribal habitats, Community statistics, Healthcare & foster metrics",
           buttonText: "I want to learn more",
           link: "/impact",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg"
+          imageUrl: "/real-photos/bbm-nutrition-drive-rice-sambar.jpg"
         },
         {
           title: "Resources To Create Change",
           bullets: "The BBM Roadmap, Parenting in rural belts, Advocacy resources, Child protection guides",
           buttonText: "I want to read more",
           link: "/our-work",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg"
+          imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg"
         }
       ]
     })
@@ -70,7 +70,7 @@ const siteContentData = [
       sectionSubtitle: "Join hands to make a direct, tangible difference in a child's life today.",
       card1Title: "Donate to BBM Foundation Today",
       card1Desc: "Be the one to bring a significant, lasting impact to the life of a tribal and rural child. Every contribution directly funds essential education kits, health care, and family preservation in Andhra Pradesh.",
-      card1PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg",
+      card1PhotoUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
       card1Caption: "❤️ Supporting 500+ vulnerable & tribal children in Andhra Pradesh this year",
       card1Badge1: "100% Direct Field Aid",
       card1Badge2: "Verified Transparent NGO",
@@ -79,20 +79,20 @@ const siteContentData = [
       card2Title: "Stand with Tribal Children in Prayer & Support",
       card2Desc: "Unite in purpose. Transform rural and tribal communities across South India. Join our dedicated support & prayer network.",
       card2Tag: "Prayer & Hope Network",
-      card2PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg",
+      card2PhotoUrl: "/real-photos/bbm-community-prayer-meal.jpg",
       card2LinkText: "Join Support Network →",
       card3Title: "Help Children in Andhra Pradesh Locally",
       card3Desc: "Join a vibrant community of local tribal elders, youth mentors, families, and advocates working together in Andhra Pradesh.",
       card3Tag: "Local Leadership",
-      card3PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Chenchu_tribe.jpg",
+      card3PhotoUrl: "/real-photos/bbm-narsipatnam-felicitation.jpg",
       card3LinkText: "Become a Local Leader →"
     })
   },
   {
     key: "events_speakers",
     content: JSON.stringify({
-      sectionTitle: "Participants heard from these people",
-      sectionSubtitle: "Global and regional leaders sharing real-world insights, field data, and child protection frameworks.",
+      sectionTitle: "Keynote Speakers & Foundation Leadership",
+      sectionSubtitle: "Dedicated grassroots leaders, educators, and social visionaries driving transformation across Andhra Pradesh & Telangana.",
       speakers: [
         {
           name: "Dr. B. Giribabu",
@@ -115,24 +115,24 @@ const siteContentData = [
           imageUrl: "/speakers/mv-prasad.jpg"
         },
         {
-          name: "Karmen Friesen",
-          role: "WWO Principal Coordinator",
-          imageUrl: "/speakers/regional-coordinator.jpg"
+          name: "K. Satyanarayana",
+          role: "Senior Education Coordinator",
+          imageUrl: "/speakers/k-satyanarayana.jpg"
         },
         {
-          name: "Faby Ruesga",
-          role: "Regional Ambassador, East Asia",
-          imageUrl: "/speakers/regional-ambassador.jpg"
+          name: "K. Lakshmi Devi",
+          role: "Women & Child Welfare Coordinator",
+          imageUrl: "/speakers/k-lakshmi-devi.jpg"
         },
         {
-          name: "Dr. Rachel Stevens",
-          role: "Child Protection Specialist",
-          imageUrl: "/speakers/child-specialist.jpg"
+          name: "Dr. S. Anitha Rao",
+          role: "Community Health & Nutrition Lead",
+          imageUrl: "/speakers/s-anitha-rao.jpg"
         },
         {
-          name: "Elena Popa",
-          role: "Regional Coordinator, Child Care Camps",
-          imageUrl: "/speakers/camps-coordinator.jpg"
+          name: "P. Ramesh Naidu",
+          role: "Rural Outreach & Logistics Lead",
+          imageUrl: "/speakers/p-ramesh-naidu.jpg"
         }
       ]
     })
@@ -144,7 +144,7 @@ const siteContentData = [
       heading: "Building Stronger Families & Empowering Tribal & Rural Communities",
       paragraph1: "BBM Foundation is committed to creating sustainable social change through orphan care, tribal welfare, youth mentorship, and quality education access across Andhra Pradesh.",
       paragraph2: "We believe that every child deserves a loving family, quality education, and the opportunity to build a dignified future.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/77/Poverty_in_India.jpg",
+      imageUrl: "/real-photos/bbm-courtyard-learning-center.jpg",
       pillar1Title: "Tribal Child & Family Care",
       pillar1Desc: "Preventing child abandonment through family preservation and kinship support.",
       pillar2Title: "Prerna Education & Kits",
@@ -162,7 +162,7 @@ const siteContentData = [
       subtitle: "Together, we can ensure every tribal and rural child in South India grows up in a safe, loving family environment with equal opportunities to thrive.",
       ctaText: "Get Involved Now",
       ctaLink: "/get-involved",
-      bgImage: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg"
+      bgImage: "/real-photos/bbm-swarna-nandi-award-2026.jpg"
     })
   },
   {

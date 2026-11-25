@@ -37,7 +37,7 @@ const siteContentData = [
       primaryCtaLink: "/donate",
       secondaryCtaText: "Explore Our Work",
       secondaryCtaLink: "/our-work",
-      backgroundImage: "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg"
+      backgroundImage: "/real-photos/bbm-community-prayer-meal.jpg"
     })
   },
   {
@@ -51,21 +51,21 @@ const siteContentData = [
           bullets: "Family-strengthening programs, Tribal child welfare, Hope groups, Educational initiatives",
           buttonText: "I want to act right now",
           link: "/get-involved",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg"
+          imageUrl: "/real-photos/bbm-child-literacy-program.jpg"
         },
         {
           title: "Making A Measurable Difference",
           bullets: "Field survey in tribal habitats, Community statistics, Healthcare & foster metrics",
           buttonText: "I want to learn more",
           link: "/impact",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg"
+          imageUrl: "/real-photos/bbm-nutrition-drive-rice-sambar.jpg"
         },
         {
           title: "Resources To Create Change",
           bullets: "The BBM Roadmap, Parenting in rural belts, Advocacy resources, Child protection guides",
           buttonText: "I want to read more",
           link: "/our-work",
-          imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg"
+          imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg"
         }
       ]
     })
@@ -77,7 +77,7 @@ const siteContentData = [
       sectionSubtitle: "Join hands to make a direct, tangible difference in a child's life today.",
       card1Title: "Donate to BBM Foundation Today",
       card1Desc: "Be the one to bring a significant, lasting impact to the life of a tribal and rural child. Every contribution directly funds essential education kits, health care, and family preservation in Andhra Pradesh.",
-      card1PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg",
+      card1PhotoUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
       card1Caption: "❤️ Supporting 500+ vulnerable & tribal children in Andhra Pradesh this year",
       card1Badge1: "100% Direct Field Aid",
       card1Badge2: "Verified Transparent NGO",
@@ -86,20 +86,20 @@ const siteContentData = [
       card2Title: "Stand with Tribal Children in Prayer & Support",
       card2Desc: "Unite in purpose. Transform rural and tribal communities across South India. Join our dedicated support & prayer network.",
       card2Tag: "Prayer & Hope Network",
-      card2PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg",
+      card2PhotoUrl: "/real-photos/bbm-community-prayer-meal.jpg",
       card2LinkText: "Join Support Network →",
       card3Title: "Help Children in Andhra Pradesh Locally",
       card3Desc: "Join a vibrant community of local tribal elders, youth mentors, families, and advocates working together in Andhra Pradesh.",
       card3Tag: "Local Leadership",
-      card3PhotoUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9a/Chenchu_tribe.jpg",
+      card3PhotoUrl: "/real-photos/bbm-narsipatnam-felicitation.jpg",
       card3LinkText: "Become a Local Leader →"
     })
   },
   {
     key: "events_speakers",
     content: JSON.stringify({
-      sectionTitle: "Participants heard from these people",
-      sectionSubtitle: "Global and regional leaders sharing real-world insights, field data, and child protection frameworks.",
+      sectionTitle: "Keynote Speakers & Foundation Leadership",
+      sectionSubtitle: "Dedicated grassroots leaders, educators, and social visionaries driving transformation across Andhra Pradesh & Telangana.",
       speakers: [
         {
           name: "Dr. B. Giribabu",
@@ -122,24 +122,24 @@ const siteContentData = [
           imageUrl: "/speakers/mv-prasad.jpg"
         },
         {
-          name: "Karmen Friesen",
-          role: "WWO Principal Coordinator",
-          imageUrl: "/speakers/regional-coordinator.jpg"
+          name: "K. Satyanarayana",
+          role: "Senior Education Coordinator",
+          imageUrl: "/speakers/k-satyanarayana.jpg"
         },
         {
-          name: "Faby Ruesga",
-          role: "Regional Ambassador, East Asia",
-          imageUrl: "/speakers/regional-ambassador.jpg"
+          name: "K. Lakshmi Devi",
+          role: "Women & Child Welfare Coordinator",
+          imageUrl: "/speakers/k-lakshmi-devi.jpg"
         },
         {
-          name: "Dr. Rachel Stevens",
-          role: "Child Protection Specialist",
-          imageUrl: "/speakers/child-specialist.jpg"
+          name: "Dr. S. Anitha Rao",
+          role: "Community Health & Nutrition Lead",
+          imageUrl: "/speakers/s-anitha-rao.jpg"
         },
         {
-          name: "Elena Popa",
-          role: "Regional Coordinator, Child Care Camps",
-          imageUrl: "/speakers/camps-coordinator.jpg"
+          name: "P. Ramesh Naidu",
+          role: "Rural Outreach & Logistics Lead",
+          imageUrl: "/speakers/p-ramesh-naidu.jpg"
         }
       ]
     })
@@ -151,7 +151,7 @@ const siteContentData = [
       heading: "Building Stronger Families & Empowering Tribal & Rural Communities",
       paragraph1: "BBM Foundation is committed to creating sustainable social change through orphan care, tribal welfare, youth mentorship, and quality education access across Andhra Pradesh.",
       paragraph2: "We believe that every child deserves a loving family, quality education, and the opportunity to build a dignified future.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/77/Poverty_in_India.jpg",
+      imageUrl: "/real-photos/bbm-courtyard-learning-center.jpg",
       pillar1Title: "Tribal Child & Family Care",
       pillar1Desc: "Preventing child abandonment through family preservation and kinship support.",
       pillar2Title: "Prerna Education & Kits",
@@ -169,7 +169,7 @@ const siteContentData = [
       subtitle: "Together, we can ensure every tribal and rural child in South India grows up in a safe, loving family environment with equal opportunities to thrive.",
       ctaText: "Get Involved Now",
       ctaLink: "/get-involved",
-      bgImage: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg"
+      bgImage: "/real-photos/bbm-swarna-nandi-award-2026.jpg"
     })
   },
   {
@@ -306,7 +306,7 @@ async function main() {
       title: "Suraksha Safety & Family Care",
       category: "COMMUNITY",
       description: "Empowering tribal and rural children with family-strengthening programs, safety workshops, and local healthcare camps across Andhra Pradesh.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+      imageUrl: "/real-photos/bbm-community-prayer-meal.jpg",
       status: "ACTIVE",
       verified: true,
     },
@@ -314,7 +314,7 @@ async function main() {
       title: "Swashakti Leadership Development",
       category: "YOUTH",
       description: "Fostering self-reliance, vocational skills, and leadership mentorship to mold tribal and rural youth into confident future community leaders.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg",
+      imageUrl: "/real-photos/bbm-foundation-leadership-conclave.jpg",
       status: "ACTIVE",
       verified: true,
     },
@@ -322,7 +322,7 @@ async function main() {
       title: "Prerna Quality Education Support",
       category: "EDUCATION",
       description: "Promoting higher school retention rates in rural and tribal habitations by distributing learning kits, academic scholarships, and counseling.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+      imageUrl: "/real-photos/bbm-child-literacy-program.jpg",
       status: "ACTIVE",
       verified: true,
     },
@@ -341,7 +341,7 @@ async function main() {
       intervention: "BBM Foundation established direct field aid, mobile learning kits, and nutritional supplement distribution in collaboration with local community elders.",
       outcome: "Over 240 tribal children are now receiving regular nourishment and foundational Telugu & English learning in community safe spaces.",
       quote: "For decades our children were forgotten in the forest. Today with BBM Foundation's learning kits, their smiles shine with dignity.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+      imageUrl: "/real-photos/bbm-rural-child-education-smile.jpg",
       publishedAt: new Date("2026-09-01"),
     },
     {
@@ -351,7 +351,7 @@ async function main() {
       intervention: "Through village-level counseling, family grain aid, and free uniform kits, BBM Foundation successfully reintegrated children into formal schools.",
       outcome: "Children raised their hands in joy on their first day back in classroom desks, achieving a 100% attendance rate in the village.",
       quote: "Holding a notebook instead of work tools has restored my child's childhood. We are endlessly thankful for this transformation.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg",
+      imageUrl: "/real-photos/bbm-courtyard-learning-center.jpg",
       publishedAt: new Date("2026-08-17"),
     },
     {
@@ -361,7 +361,7 @@ async function main() {
       intervention: "The BBM Swashakti and Suraksha teams organized regular medical screening camps, water filtration units, and community health training.",
       outcome: "Zero preventable infant dropouts recorded this season, with indigenous youths trained as local first-responders.",
       quote: "BBM Foundation listened to our tribal council and worked with our people as equals to safeguard our future generations.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg",
+      imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
       publishedAt: new Date("2026-07-31"),
     },
     {
@@ -371,7 +371,7 @@ async function main() {
       intervention: "BBM Foundation stepped in through the Prerna initiative, providing full tuition scholarships and academic counseling.",
       outcome: "Geeta completed her degree in computer applications and secured a position as a junior software assistant.",
       quote: "The foundation lifted the financial burden from my parents, giving me the wings to fly and achieve my dreams.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg",
+      imageUrl: "/real-photos/bbm-child-literacy-program.jpg",
       publishedAt: new Date("2026-06-15"),
     },
     {
@@ -381,13 +381,63 @@ async function main() {
       intervention: "BBM Foundation renovated classrooms, distributed learning materials, and painted interactive wall art for young minds.",
       outcome: "School enrollment jumped by 45%, and the school is now recognized as a model rural learning center in the district.",
       quote: "Coming to school is now our children's favorite part of the day. The vibrant classrooms inspire them every morning.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+      imageUrl: "/real-photos/bbm-community-prayer-meal.jpg",
       publishedAt: new Date("2026-05-20"),
     },
   ];
 
   for (const story of stories) {
     await prisma.story.create({ data: story });
+  }
+
+  // Create Board & Team Members
+  const teamMembers = [
+    {
+      name: "Dr. B. Giribabu",
+      role: "Founder & President",
+      bio: "Visionary social leader spearheading orphan care, rural education reforms, and tribal community development across Andhra Pradesh and Telangana.",
+      imageUrl: "/speakers/dr-b-giribabu.jpg",
+      order: 1,
+    },
+    {
+      name: "Sri Malla Reddy",
+      role: "Chairman & Chief Patron",
+      bio: "Guiding institutional governance, statutory compliance, and strategic expansion of BBM Foundation's state-wide welfare initiatives.",
+      imageUrl: "/speakers/malla-reddy.jpg",
+      order: 2,
+    },
+    {
+      name: "Praveen Gomez",
+      role: "Field & Implementation Director",
+      bio: "Leading ground operations, tribal nutrition camps, rural education supply logistics, and emergency family intervention networks.",
+      imageUrl: "/speakers/praveen-gomez.jpg",
+      order: 3,
+    },
+    {
+      name: "Sri M.V. Prasad",
+      role: "Trustee — Governance & Outreach",
+      bio: "Overseeing regulatory compliance, audit transparency, government liaisons, and community partnerships.",
+      imageUrl: "/speakers/mv-prasad.jpg",
+      order: 4,
+    },
+    {
+      name: "Sri K. Satyanarayana",
+      role: "Senior Education Coordinator",
+      bio: "Managing school adoptions, student learning kits distribution, and teacher mentorship programs in Narsipatnam and rural districts.",
+      imageUrl: "/speakers/k-satyanarayana.jpg",
+      order: 5,
+    },
+    {
+      name: "Smt. K. Lakshmi Devi",
+      role: "Women & Child Welfare Coordinator",
+      bio: "Coordinating daily student nutrition meals, girl child safety workshops, and maternal health awareness across tribal settlements.",
+      imageUrl: "/speakers/k-lakshmi-devi.jpg",
+      order: 6,
+    },
+  ];
+
+  for (const member of teamMembers) {
+    await prisma.teamMember.create({ data: member });
   }
 
   // Create Key Performance Metrics

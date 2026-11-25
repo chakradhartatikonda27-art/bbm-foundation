@@ -36,25 +36,25 @@ export default function ELearningClient() {
       title: "Servant Leadership",
       author: "By Ruby M. Johnston",
       description: "At BBM Foundation, servant leadership is more than just a leadership style—it is one way we live out our vision of seeing every child thrive within a safe and loving family. It reflects our core values and cornerstones, guiding how we serve children, families, and one another. Servant leadership also connects directly with the BBM Roadmap, strengthening not only Living Refreshed, but also the other three foundations—Collaboration, Prevention, and Intervention—that together shape how we pursue our mission. By rooting servant leadership in our vision, values, and Roadmap, we ensure that the way we lead remains aligned with the heart of who we are and what we are called to do.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg",
+      imageUrl: "/real-photos/bbm-child-literacy-program.jpg",
       duration: "4.5 Hours • 8 Modules",
       modulesCount: 8,
     },
     {
       id: "course-3",
       title: "Family Reunification & Foster Care Best Practices",
-      author: "By Dr. Rachel Stevens",
+      author: "By BBM Field Team",
       description: "Practical field frameworks for social workers, community leaders, and foster parents on building safe family transition environments.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+      imageUrl: "/real-photos/bbm-courtyard-learning-center.jpg",
       duration: "2.5 Hours • 5 Modules",
       modulesCount: 5,
     },
     {
       id: "course-4",
       title: "Trauma-Informed Care & Hope Group Facilitation",
-      author: "By Regional Caregiver Council",
+      author: "By BBM Community Caregivers",
       description: "Equipping volunteers and church leaders to lead emotional recovery groups and community support circles for vulnerable children.",
-      imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+      imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
       duration: "3.5 Hours • 7 Modules",
       modulesCount: 7,
     },
@@ -66,7 +66,7 @@ export default function ELearningClient() {
       <section 
         className="relative min-h-[32vh] sm:min-h-[38vh] -mt-20 pt-32 pb-16 flex items-center justify-center text-white bg-cover bg-center"
         style={{ 
-          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg')"
+          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('/real-photos/bbm-community-prayer-meal.jpg')"
         }}
         aria-label="E-learning Hero Header"
       >

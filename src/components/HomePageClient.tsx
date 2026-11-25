@@ -52,7 +52,7 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
   const heroTitle = heroData?.title || "YOU CAN PLAY A VITAL ROLE IN ATTAINING A WORLD WITHOUT ORPHANS";
   const heroHighlight = heroData?.highlight || "VITAL";
   const heroSubtitle = heroData?.subtitle || "Everything we do together multiplies, so with your participation, millions of children can grow up in strong families and know their identity with a loving future.";
-  const heroBgImage = heroData?.backgroundImage || "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg";
+  const heroBgImage = heroData?.backgroundImage || "/real-photos/bbm-community-prayer-meal.jpg";
   const heroPrimaryCtaText = heroData?.primaryCtaText || "I Want To Support Now";
   const heroPrimaryCtaLink = heroData?.primaryCtaLink || "/donate";
   const heroSecondaryCtaText = heroData?.secondaryCtaText || "Explore Services";
@@ -69,44 +69,44 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
   const missionHeading = missionData?.heading || "Building Stronger Families & Empowering Tribal & Rural Communities";
   const missionParagraph1 = missionData?.paragraph1 || "BBM Foundation is committed to creating sustainable social change through orphan care, tribal welfare, youth mentorship, and quality education access across Andhra Pradesh.";
   const missionParagraph2 = missionData?.paragraph2 || "We believe that every child deserves a loving family, quality education, and the opportunity to build a dignified future.";
-  const missionImageUrl = missionData?.imageUrl || "https://upload.wikimedia.org/wikipedia/commons/7/77/Poverty_in_India.jpg";
+  const missionImageUrl = missionData?.imageUrl || "/real-photos/bbm-courtyard-learning-center.jpg";
 
   const calloutData = siteContent?.callout;
   const calloutQuote = calloutData?.quote || "When we empower a single tribal or rural child with education and protection, we transform entire generations. BBM Foundation stands as a bridge of hope for every family.";
   const calloutAuthor = calloutData?.authorName || "Dr. B. Giribabu";
   const calloutRole = calloutData?.authorRole || "President & Managing Trustee";
-  const calloutBgImage = calloutData?.bgImage || "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg";
+  const calloutBgImage = calloutData?.bgImage || "/real-photos/bbm-swarna-nandi-award-2026.jpg";
 
   const galleryImages = [
     {
-      title: "Rural Primary School Education Drive",
-      category: "Nandikotkur, Andhra Pradesh",
-      img: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+      title: "Prerna Child Literacy & Study Drive",
+      category: "Narsipatnam, Andhra Pradesh",
+      img: "/real-photos/bbm-rural-child-education-smile.jpg",
     },
     {
-      title: "Tribal Child Protection & Care Outreach",
-      category: "Nallamala Tribal Belt, AP",
-      img: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+      title: "Daily Nutritious Food & Egg Support",
+      category: "Community Nutrition Initiative, AP",
+      img: "/real-photos/bbm-nutrition-meal-distribution.jpg",
     },
     {
-      title: "Liberation from Child Labor & School Re-entry",
-      category: "Ramasamudram, Andhra Pradesh",
-      img: "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg",
+      title: "Values, Hope & Pre-Meal Prayer Circle",
+      category: "Child Care & Character Mentorship",
+      img: "/real-photos/bbm-community-prayer-meal.jpg",
     },
     {
-      title: "Tribal Women Empowerment & Self-Help",
-      category: "Lambadi Community, South India",
-      img: "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg",
+      title: "Swarna Nandi Awards 2026 Recognition",
+      category: "Hyderabad, Telangana",
+      img: "/real-photos/bbm-swarna-nandi-award-2026.jpg",
     },
     {
-      title: "Indigenous Community Healthcare & Welfare",
-      category: "Koya Tribal Habitations, AP",
-      img: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg",
+      title: "Narsipatnam Community Conclave",
+      category: "Govt Junior College, Narsipatnam",
+      img: "/real-photos/bbm-narsipatnam-felicitation.jpg",
     },
     {
-      title: "Adopted School Renovation & Learning Kits",
-      category: "Chittoor, Andhra Pradesh",
-      img: "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg",
+      title: "Annual Fellowship & Community Conclave",
+      category: "BBM Foundation Family Gathering",
+      img: "/real-photos/bbm-community-annual-celebration.jpg",
     },
   ];
 
@@ -193,21 +193,21 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
                   bullets: ["Family-strengthening programs", "Tribal child welfare", "Hope groups", "Educational initiatives"],
                   buttonText: "I want to act right now",
                   link: "/get-involved",
-                  imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+                  imageUrl: "/real-photos/bbm-child-literacy-program.jpg",
                 },
                 {
                   title: "Making A Measurable Difference",
-                  bullets: ["Field survey in tribal habitats", "Community statistics", "Healthcare & foster metrics"],
+                  bullets: ["Nutritious mid-day meal drives", "Community health tracking", "Child re-enrollment metrics"],
                   buttonText: "I want to learn more",
                   link: "/impact",
-                  imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg",
+                  imageUrl: "/real-photos/bbm-nutrition-drive-rice-sambar.jpg",
                 },
                 {
                   title: "Resources To Create Change",
                   bullets: ["The BBM Roadmap", "Parenting in rural belts", "Advocacy resources", "Child protection guides"],
                   buttonText: "I want to read more",
                   link: "/our-work",
-                  imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+                  imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
                 },
               ];
 
@@ -291,10 +291,10 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
 
         const card1Title = helpData?.card1Title || "Donate to BBM Foundation Today";
         const card1Desc = helpData?.card1Desc || "Be the one to bring a significant, lasting impact to the life of a tribal and rural child. Every contribution directly funds essential education kits, health care, and family preservation in Andhra Pradesh.";
-        const card1PhotoUrl = (helpData?.card1PhotoUrl && !helpData.card1PhotoUrl.includes("photo-1596464716127-f2a82984de30"))
+        const card1PhotoUrl = (helpData?.card1PhotoUrl && !helpData.card1PhotoUrl.includes("photo-1596464716127-f2a82984de30") && !helpData.card1PhotoUrl.includes("Elementary_School.jpg"))
           ? helpData.card1PhotoUrl
-          : "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg";
-        const card1Caption = helpData?.card1Caption || "❤️ Supporting 500+ vulnerable & tribal children in Andhra Pradesh this year";
+          : "/real-photos/bbm-nutrition-meal-distribution.jpg";
+        const card1Caption = helpData?.card1Caption || "❤️ Supporting 500+ vulnerable & underprivileged children in Andhra Pradesh this year";
         const card1Badge1 = helpData?.card1Badge1 || "100% Direct Field Aid";
         const card1Badge2 = helpData?.card1Badge2 || "Verified Transparent NGO";
         const card1Notice = helpData?.card1Notice || "Tax deductible under applicable guidelines";
@@ -303,17 +303,17 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
         const card2Title = helpData?.card2Title || "Stand with Tribal Children in Prayer & Support";
         const card2Desc = helpData?.card2Desc || "Unite in purpose. Transform rural and tribal communities across South India. Join our dedicated support & prayer network.";
         const card2Tag = helpData?.card2Tag || "Prayer & Hope Network";
-        const card2PhotoUrl = (helpData?.card2PhotoUrl && !helpData.card2PhotoUrl.includes("photo-1582213782179-e0d53f98f2ca"))
+        const card2PhotoUrl = (helpData?.card2PhotoUrl && !helpData.card2PhotoUrl.includes("photo-1582213782179-e0d53f98f2ca") && !helpData.card2PhotoUrl.includes("Lambadi_Woman.jpg"))
           ? helpData.card2PhotoUrl
-          : "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg";
+          : "/real-photos/bbm-community-prayer-meal.jpg";
         const card2LinkText = helpData?.card2LinkText || "Join Support Network →";
 
         const card3Title = helpData?.card3Title || "Help Children in Andhra Pradesh Locally";
         const card3Desc = helpData?.card3Desc || "Join a vibrant community of local tribal elders, youth mentors, families, and advocates working together in Andhra Pradesh.";
         const card3Tag = helpData?.card3Tag || "Local Leadership";
-        const card3PhotoUrl = (helpData?.card3PhotoUrl && !helpData.card3PhotoUrl.includes("photo-1531206715517-5c0ba140b2b8"))
+        const card3PhotoUrl = (helpData?.card3PhotoUrl && !helpData.card3PhotoUrl.includes("photo-1531206715517-5c0ba140b2b8") && !helpData.card3PhotoUrl.includes("Chenchu_tribe.jpg"))
           ? helpData.card3PhotoUrl
-          : "https://upload.wikimedia.org/wikipedia/commons/9/9a/Chenchu_tribe.jpg";
+          : "/real-photos/bbm-narsipatnam-felicitation.jpg";
         const card3LinkText = helpData?.card3LinkText || "Become a Local Leader →";
 
         return (

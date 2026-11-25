@@ -24,18 +24,18 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
   const [regRole, setRegRole] = useState("Local Leader");
 
   const speakersData = siteContent?.events_speakers;
-  const speakersSectionTitle = speakersData?.sectionTitle || "Participants heard from these people";
-  const speakersSectionSubtitle = speakersData?.sectionSubtitle || "Global and regional leaders sharing real-world insights, field data, and child protection frameworks.";
+  const speakersSectionTitle = speakersData?.sectionTitle || "Keynote Speakers & Foundation Leadership";
+  const speakersSectionSubtitle = speakersData?.sectionSubtitle || "Dedicated grassroots leaders, educators, and social visionaries driving transformation across Andhra Pradesh & Telangana.";
 
   const defaultSpeakers: Speaker[] = [
     { name: "Dr. B. Giribabu", role: "President & Managing Trustee", imageUrl: "/speakers/dr-b-giribabu.jpg" },
     { name: "Malla Reddy", role: "BBM Foundation Chairman & Trustee", imageUrl: "/speakers/malla-reddy.jpg" },
     { name: "Praveen Gomez", role: "Implementation & Field Director", imageUrl: "/speakers/praveen-gomez.jpg" },
     { name: "MV Prasad", role: "Trustee - Governance & Outreach", imageUrl: "/speakers/mv-prasad.jpg" },
-    { name: "Karmen Friesen", role: "WWO Principal Coordinator", imageUrl: "/speakers/regional-coordinator.jpg" },
-    { name: "Faby Ruesga", role: "Regional Ambassador, East Asia", imageUrl: "/speakers/regional-ambassador.jpg" },
-    { name: "Dr. Rachel Stevens", role: "Child Protection Specialist", imageUrl: "/speakers/child-specialist.jpg" },
-    { name: "Elena Popa", role: "Regional Coordinator, Child Care Camps", imageUrl: "/speakers/camps-coordinator.jpg" },
+    { name: "K. Satyanarayana", role: "Senior Education Coordinator", imageUrl: "/speakers/k-satyanarayana.jpg" },
+    { name: "K. Lakshmi Devi", role: "Women & Child Welfare Coordinator", imageUrl: "/speakers/k-lakshmi-devi.jpg" },
+    { name: "Dr. S. Anitha Rao", role: "Community Health & Nutrition Lead", imageUrl: "/speakers/s-anitha-rao.jpg" },
+    { name: "P. Ramesh Naidu", role: "Rural Outreach & Logistics Lead", imageUrl: "/speakers/p-ramesh-naidu.jpg" },
   ];
 
   const speakers: Speaker[] = Array.isArray(speakersData?.speakers) && speakersData.speakers.length > 0
@@ -75,7 +75,7 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
       <section 
         className="relative min-h-[35vh] sm:min-h-[40vh] -mt-20 pt-32 pb-16 flex items-center justify-center text-white bg-cover bg-center"
         style={{ 
-          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg')"
+          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('/real-photos/bbm-foundation-leadership-conclave.jpg')"
         }}
         aria-label="Events Hero Header"
       >
@@ -229,8 +229,8 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
 
                   <div className="relative rounded-xl overflow-hidden h-44 shadow-md border border-white/20">
                     <img
-                      src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg"
-                      alt="Gathering poster community tribal habitat"
+                      src="/real-photos/bbm-community-annual-celebration.jpg"
+                      alt="Gathering poster community celebration"
                       className="w-full h-full object-cover"
                     />
                   </div>

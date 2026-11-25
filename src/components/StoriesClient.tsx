@@ -44,7 +44,7 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
       <section 
         className="relative min-h-[35vh] sm:min-h-[40vh] -mt-20 pt-32 pb-16 flex items-center justify-center text-white bg-cover bg-center"
         style={{ 
-          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg')"
+          backgroundImage: "linear-gradient(to bottom, rgba(15, 30, 20, 0.65), rgba(15, 30, 20, 0.8)), url('/real-photos/bbm-courtyard-learning-center.jpg')"
         }}
         aria-label="Stories Hero Header"
       >
@@ -53,7 +53,7 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
             Stories
           </h1>
           <p className="text-sm sm:text-base text-emerald-100/90 font-light max-w-xl mx-auto">
-            Inspiring accounts of transformation, foster care resilience, and family reunification from across the globe.
+            Inspiring accounts of grassroots transformation, child education, daily nutrition, and community empowerment across Andhra Pradesh &amp; Telangana.
           </p>
         </div>
       </section>

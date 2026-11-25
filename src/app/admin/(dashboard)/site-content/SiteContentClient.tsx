@@ -53,7 +53,7 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
     primaryCtaLink: initialContent?.hero?.primaryCtaLink || "/donate",
     secondaryCtaText: initialContent?.hero?.secondaryCtaText || "Explore Our Work",
     secondaryCtaLink: initialContent?.hero?.secondaryCtaLink || "/our-work",
-    backgroundImage: initialContent?.hero?.backgroundImage || "https://upload.wikimedia.org/wikipedia/commons/2/29/Children_hands_up.jpg",
+    backgroundImage: initialContent?.hero?.backgroundImage || "/real-photos/bbm-community-prayer-meal.jpg",
   });
 
   // 3. Quick Action Cards Form
@@ -76,21 +76,21 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
                 bullets: "Family-strengthening programs, Tribal child welfare, Hope groups, Educational initiatives",
                 buttonText: "I want to act right now",
                 link: "/get-involved",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Tribal_child.jpg",
+                imageUrl: "/real-photos/bbm-child-literacy-program.jpg",
               },
               {
                 title: "Making A Measurable Difference",
                 bullets: "Field survey in tribal habitats, Community statistics, Healthcare & foster metrics",
                 buttonText: "I want to learn more",
                 link: "/impact",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/09/Members_of_Koi_community.jpg",
+                imageUrl: "/real-photos/bbm-nutrition-drive-rice-sambar.jpg",
               },
               {
                 title: "Resources To Create Change",
                 bullets: "The BBM Roadmap, Parenting in rural belts, Advocacy resources, Child protection guides",
                 buttonText: "I want to read more",
                 link: "/our-work",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bc/School_children_at_Nandikotkur_village_Andhra_Pradesh_India.jpg",
+                imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg",
               },
             ])
   });
@@ -105,7 +105,7 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
     paragraph2:
       initialContent?.mission_vision?.paragraph2 ||
       "We believe that every child deserves a loving family, quality education, and the opportunity to build a dignified future.",
-    imageUrl: initialContent?.mission_vision?.imageUrl || "https://upload.wikimedia.org/wikipedia/commons/7/77/Poverty_in_India.jpg",
+    imageUrl: initialContent?.mission_vision?.imageUrl || "/real-photos/bbm-courtyard-learning-center.jpg",
     pillar1Title: initialContent?.mission_vision?.pillar1Title || "Child & Family Care",
     pillar1Desc: initialContent?.mission_vision?.pillar1Desc || "Family reunification, foster care support & child protection.",
     pillar2Title: initialContent?.mission_vision?.pillar2Title || "Prerna Education",
@@ -123,7 +123,7 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
       "When we empower a single tribal or rural child with love and education, we transform generations. BBM Foundation stands as a bridge of hope for every family.",
     authorName: initialContent?.callout?.authorName || "Dr. B. Giribabu",
     authorRole: initialContent?.callout?.authorRole || "President & Managing Trustee",
-    bgImage: initialContent?.callout?.bgImage || "https://upload.wikimedia.org/wikipedia/commons/4/4e/Koya_Tribal_Habitat.jpg",
+    bgImage: initialContent?.callout?.bgImage || "/real-photos/bbm-swarna-nandi-award-2026.jpg",
   });
 
   // 6. Payment Scanner Form
@@ -352,7 +352,7 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
     sectionSubtitle: initialContent?.how_you_can_help?.sectionSubtitle || "Join hands to make a direct, tangible difference in a child's life today.",
     card1Title: initialContent?.how_you_can_help?.card1Title || "Donate to BBM Foundation Today",
     card1Desc: initialContent?.how_you_can_help?.card1Desc || "Be the one to bring a significant, lasting impact to the life of a tribal and rural child. Every contribution directly funds essential education kits, health care, and family preservation in Andhra Pradesh.",
-    card1PhotoUrl: initialContent?.how_you_can_help?.card1PhotoUrl || "https://upload.wikimedia.org/wikipedia/commons/6/63/Elementary_School.jpg",
+    card1PhotoUrl: initialContent?.how_you_can_help?.card1PhotoUrl || "/real-photos/bbm-nutrition-meal-distribution.jpg",
     card1Caption: initialContent?.how_you_can_help?.card1Caption || "❤️ Supporting 500+ vulnerable & tribal children in Andhra Pradesh this year",
     card1Badge1: initialContent?.how_you_can_help?.card1Badge1 || "100% Direct Field Aid",
     card1Badge2: initialContent?.how_you_can_help?.card1Badge2 || "Verified Transparent NGO",
@@ -361,18 +361,18 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
     card2Title: initialContent?.how_you_can_help?.card2Title || "Stand with Tribal Children in Prayer & Support",
     card2Desc: initialContent?.how_you_can_help?.card2Desc || "Unite in purpose. Transform rural and tribal communities across South India. Join our dedicated support & prayer network.",
     card2Tag: initialContent?.how_you_can_help?.card2Tag || "Prayer & Hope Network",
-    card2PhotoUrl: initialContent?.how_you_can_help?.card2PhotoUrl || "https://upload.wikimedia.org/wikipedia/commons/6/67/Lambadi_Woman.jpg",
+    card2PhotoUrl: initialContent?.how_you_can_help?.card2PhotoUrl || "/real-photos/bbm-community-prayer-meal.jpg",
     card2LinkText: initialContent?.how_you_can_help?.card2LinkText || "Join Support Network →",
     card3Title: initialContent?.how_you_can_help?.card3Title || "Help Children in Andhra Pradesh Locally",
     card3Desc: initialContent?.how_you_can_help?.card3Desc || "Join a vibrant community of local tribal elders, youth mentors, families, and advocates working together in Andhra Pradesh.",
     card3Tag: initialContent?.how_you_can_help?.card3Tag || "Local Leadership",
-    card3PhotoUrl: initialContent?.how_you_can_help?.card3PhotoUrl || "https://upload.wikimedia.org/wikipedia/commons/9/9a/Chenchu_tribe.jpg",
+    card3PhotoUrl: initialContent?.how_you_can_help?.card3PhotoUrl || "/real-photos/bbm-narsipatnam-felicitation.jpg",
     card3LinkText: initialContent?.how_you_can_help?.card3LinkText || "Become a Local Leader →"
   });
 
   const [eventsSpeakers, setEventsSpeakers] = useState({
-    sectionTitle: initialContent?.events_speakers?.sectionTitle || "Participants heard from these people",
-    sectionSubtitle: initialContent?.events_speakers?.sectionSubtitle || "Global and regional leaders sharing real-world insights, field data, and child protection frameworks.",
+    sectionTitle: initialContent?.events_speakers?.sectionTitle || "Keynote Speakers & Foundation Leadership",
+    sectionSubtitle: initialContent?.events_speakers?.sectionSubtitle || "Dedicated grassroots leaders, educators, and social visionaries driving transformation across Andhra Pradesh & Telangana.",
     speakers: Array.isArray(initialContent?.events_speakers?.speakers) && initialContent.events_speakers.speakers.length > 0
       ? initialContent.events_speakers.speakers
       : [
@@ -380,10 +380,10 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
           { name: "Malla Reddy", role: "BBM Foundation Chairman & Trustee", imageUrl: "/speakers/malla-reddy.jpg" },
           { name: "Praveen Gomez", role: "Implementation & Field Director", imageUrl: "/speakers/praveen-gomez.jpg" },
           { name: "MV Prasad", role: "Trustee - Governance & Outreach", imageUrl: "/speakers/mv-prasad.jpg" },
-          { name: "Karmen Friesen", role: "WWO Principal Coordinator", imageUrl: "/speakers/regional-coordinator.jpg" },
-          { name: "Faby Ruesga", role: "Regional Ambassador, East Asia", imageUrl: "/speakers/regional-ambassador.jpg" },
-          { name: "Dr. Rachel Stevens", role: "Child Protection Specialist", imageUrl: "/speakers/child-specialist.jpg" },
-          { name: "Elena Popa", role: "Regional Coordinator, Child Care Camps", imageUrl: "/speakers/camps-coordinator.jpg" },
+          { name: "K. Satyanarayana", role: "Senior Education Coordinator", imageUrl: "/speakers/k-satyanarayana.jpg" },
+          { name: "K. Lakshmi Devi", role: "Women & Child Welfare Coordinator", imageUrl: "/speakers/k-lakshmi-devi.jpg" },
+          { name: "Dr. S. Anitha Rao", role: "Community Health & Nutrition Lead", imageUrl: "/speakers/s-anitha-rao.jpg" },
+          { name: "P. Ramesh Naidu", role: "Rural Outreach & Logistics Lead", imageUrl: "/speakers/p-ramesh-naidu.jpg" },
         ]
   });
 
