@@ -289,6 +289,73 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
         </div>
       </section>
 
+      {/* 3B. CONFERENCES & COMMUNITY GATHERINGS GALLERY */}
+      <section className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200" aria-labelledby="events-gallery-heading">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700 font-display">Event Highlights</span>
+            <h2 id="events-gallery-heading" className="text-3xl sm:text-4xl font-display font-bold text-[#114227]">
+              Conferences, State Summits &amp; Community Gatherings
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-medium">
+              Visual glimpses from our state awareness conferences, national delegate conventions, and grassroots community celebrations across Andhra Pradesh and Telangana.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {[
+              {
+                title: "JNTU Kakinada Awareness Conference",
+                subtitle: "Human Rights & Child Advocacy Forum",
+                img: "/real-photos/bbm-jntu-kakinada-conference.jpg",
+              },
+              {
+                title: "National Leadership Convention",
+                subtitle: "State Coordinators & Core Team",
+                img: "/real-photos/bbm-national-convention-team.jpg",
+              },
+              {
+                title: "Regional Delegates Auditorium Summit",
+                subtitle: "Educational & Civic Leadership Seminar",
+                img: "/real-photos/bbm-auditorium-seminar-gathering.jpg",
+              },
+              {
+                title: "Evening Fellowship & Dignitaries Meet",
+                subtitle: "Multi-Sector Stakeholder Conclave",
+                img: "/real-photos/bbm-evening-community-summit.jpg",
+              },
+              {
+                title: "Boardroom Honors & Team Celebration",
+                subtitle: "Executive Committee & Recognition",
+                img: "/real-photos/bbm-boardroom-honors-celebration.jpg",
+              },
+              {
+                title: "Independence Day Community Outreach",
+                subtitle: "Flag Hoisting & Neighborhood Gathering",
+                img: "/real-photos/bbm-independence-day-community-outreach.jpg",
+              },
+            ].map((item, idx) => (
+              <div key={idx} className="group relative rounded-3xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900 aspect-[4/3]">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="w-full h-full object-cover opacity-95 group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent p-6 flex flex-col justify-end">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
+                    {item.subtitle}
+                  </span>
+                  <h3 className="text-base font-bold text-white font-display mt-0.5">
+                    {item.title}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 4. UPCOMING EVENTS LIST */}
       <section className="py-20 bg-[#f4f8f5] border-t border-slate-200" aria-labelledby="all-events-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">

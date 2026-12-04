@@ -89,6 +89,16 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
       img: "/real-photos/bbm-nutrition-meal-distribution.jpg",
     },
     {
+      title: "Mega Dining Hall Free Meal Drive",
+      category: "Nutrition & Care Facility, AP",
+      img: "/real-photos/bbm-dining-hall-free-meal-drive.jpg",
+    },
+    {
+      title: "Village Elders & Leadership Training",
+      category: "Grassroots Advocacy & Protection",
+      img: "/real-photos/bbm-village-elders-training-session.jpg",
+    },
+    {
       title: "Values, Hope & Pre-Meal Prayer Circle",
       category: "Child Care & Character Mentorship",
       img: "/real-photos/bbm-community-prayer-meal.jpg",
@@ -104,9 +114,29 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
       img: "/real-photos/bbm-narsipatnam-felicitation.jpg",
     },
     {
-      title: "Annual Fellowship & Community Conclave",
-      category: "BBM Foundation Family Gathering",
-      img: "/real-photos/bbm-community-annual-celebration.jpg",
+      title: "Rural Women & Family Empowerment",
+      category: "Community Outreach & Kinship Support",
+      img: "/real-photos/bbm-rural-community-gathering.jpg",
+    },
+    {
+      title: "BBM Foundation Family & Staff Gathering",
+      category: "State Headquarters & Volunteer Team",
+      img: "/real-photos/bbm-team-gathering-celebration.jpg",
+    },
+    {
+      title: "JNTU Kakinada Awareness Conference",
+      category: "Rights, Child Protection & Advocacy",
+      img: "/real-photos/bbm-jntu-kakinada-conference.jpg",
+    },
+    {
+      title: "National Leadership & Delegate Convention",
+      category: "Hyderabad, Telangana",
+      img: "/real-photos/bbm-national-convention-team.jpg",
+    },
+    {
+      title: "Independence Day Community Outreach",
+      category: "Patriotic Fellowship & Elders Support",
+      img: "/real-photos/bbm-independence-day-community-outreach.jpg",
     },
   ];
 

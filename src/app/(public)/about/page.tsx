@@ -176,6 +176,20 @@ export default async function AboutPage() {
               </p>
             </div>
 
+            {/* Official Trustees & Leadership Group Picture */}
+            <div className="relative rounded-3xl overflow-hidden shadow-md border border-slate-200 aspect-[16/9] sm:aspect-[21/9] my-8 group bg-slate-100">
+              <img
+                src="/real-photos/bbm-trustees-leadership-group.jpg"
+                alt="BBM Foundation Board of Trustees & Executive Leadership"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-6">
+                <p className="text-xs sm:text-sm text-white font-medium drop-shadow-md">
+                  BBM Foundation Board of Trustees, Executive Patrons &amp; Coordinators with Founder Dr. B. Giribabu
+                </p>
+              </div>
+            </div>
+
             <div className="bg-amber-50 border border-amber-200 text-slate-700 rounded-2xl p-4 my-8 flex items-start gap-3">
               <ShieldAlert className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="text-[11px] space-y-1 font-light">
