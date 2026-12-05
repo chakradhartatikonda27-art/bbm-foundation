@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -24,6 +25,9 @@ export async function PUT(
       data: body,
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin/gallery");
+
     return NextResponse.json({ success: true, image: updated });
   } catch {
     return NextResponse.json({ error: "Failed to update gallery image" }, { status: 500 });
@@ -45,6 +49,9 @@ export async function DELETE(
     }
 
     await prisma.galleryImage.delete({ where: { id } });
+
+    revalidatePath("/");
+    revalidatePath("/admin/gallery");
 
     return NextResponse.json({ success: true });
   } catch {

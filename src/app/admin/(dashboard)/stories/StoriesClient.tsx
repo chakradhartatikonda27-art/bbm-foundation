@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Edit2, Trash2, Plus, X, ShieldAlert } from "lucide-react";
 import { createStory, updateStory, deleteStory } from "@/app/actions/stories";
 
@@ -23,6 +24,7 @@ interface StoriesClientProps {
 }
 
 export default function StoriesClient({ stories }: StoriesClientProps) {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [formMode, setFormMode] = useState<"list" | "create" | "edit">("list");
   const [editingStory, setEditingStory] = useState<Story | null>(null);
@@ -53,6 +55,7 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
         setError(res.error || "Failed to delete story.");
       } else {
         setFormMode("list");
+        router.refresh();
       }
     });
   };
@@ -75,6 +78,7 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
       } else {
         setFormMode("list");
         setEditingStory(null);
+        router.refresh();
       }
     });
   };

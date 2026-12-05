@@ -30,7 +30,7 @@ const siteContentData = [
       primaryCtaLink: "/donate",
       secondaryCtaText: "Explore Our Work",
       secondaryCtaLink: "/our-work",
-      backgroundImage: "/real-photos/bbm-community-prayer-meal.jpg"
+      backgroundImage: "/real-photos/bbm-swarna-nandi-award-2026.jpg"
     })
   },
   {

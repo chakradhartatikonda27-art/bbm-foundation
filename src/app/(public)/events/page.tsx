@@ -33,6 +33,11 @@ async function getSiteContent() {
 }
 
 export default async function EventsPage() {
-  const siteContent = await getSiteContent();
-  return <EventsClient siteContent={siteContent} />;
+  const [siteContent, events] = await Promise.all([
+    getSiteContent(),
+    prisma.event.findMany({
+      orderBy: { createdAt: "desc" },
+    }).catch(() => []),
+  ]);
+  return <EventsClient siteContent={siteContent} events={events} />;
 }

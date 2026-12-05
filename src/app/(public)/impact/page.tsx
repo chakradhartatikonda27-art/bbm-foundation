@@ -17,9 +17,14 @@ export const metadata = {
 };
 
 export default async function ImpactPage() {
-  const stories = await prisma.story.findMany({
-    orderBy: { publishedAt: "desc" },
-  });
+  const [stories, metrics] = await Promise.all([
+    prisma.story.findMany({
+      orderBy: { publishedAt: "desc" },
+    }),
+    prisma.metric.findMany({
+      orderBy: { createdAt: "asc" },
+    }),
+  ]);
 
-  return <StoriesClient stories={stories} />;
+  return <StoriesClient stories={stories} metrics={metrics} pageTitle="Impact & Metrics" />;
 }

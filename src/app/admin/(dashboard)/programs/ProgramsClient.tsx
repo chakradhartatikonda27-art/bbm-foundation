@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Edit2, Trash2, Plus, X, Check, Eye, ToggleLeft, ShieldAlert } from "lucide-react";
 import { createProgram, updateProgram, deleteProgram } from "@/app/actions/programs";
 
@@ -21,6 +22,7 @@ interface ProgramsClientProps {
 }
 
 export default function ProgramsClient({ programs }: ProgramsClientProps) {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [formMode, setFormMode] = useState<"list" | "create" | "edit">("list");
   const [editingProgram, setEditingProgram] = useState<Program | null>(null);
@@ -60,6 +62,7 @@ export default function ProgramsClient({ programs }: ProgramsClientProps) {
         setError(res.error || "Failed to delete program.");
       } else {
         setFormMode("list");
+        router.refresh();
       }
     });
   };
@@ -82,6 +85,7 @@ export default function ProgramsClient({ programs }: ProgramsClientProps) {
       } else {
         setFormMode("list");
         setEditingProgram(null);
+        router.refresh();
       }
     });
   };

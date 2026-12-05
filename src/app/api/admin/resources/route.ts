@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
         featured: Boolean(featured),
       },
     });
+
+    revalidatePath("/resources", "layout");
+    revalidatePath("/admin/resources");
 
     return NextResponse.json({ success: true, resource }, { status: 201 });
   } catch {

@@ -17,17 +17,29 @@ interface Story {
   publishedAt: Date | string;
 }
 
-interface StoriesClientProps {
-  stories: Story[];
+interface Metric {
+  id: string;
+  label: string;
+  value: string;
+  description?: string | null;
+  verified: boolean;
 }
 
-export default function StoriesClient({ stories }: StoriesClientProps) {
+interface StoriesClientProps {
+  stories: Story[];
+  metrics?: Metric[];
+  pageTitle?: string;
+}
+
+export default function StoriesClient({ stories, metrics, pageTitle = "Stories" }: StoriesClientProps) {
   const [selectedStory, setSelectedStory] = useState<Story | null>(null);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [isDonateOpen, setIsDonateOpen] = useState<boolean>(false);
 
-  const totalStoriesCount = 233; // Matching the 233 reference story aggregate in screenshot 2
   const itemsPerPage = 5;
+  const totalStoriesCount = Math.max(stories.length, 1);
+  const totalPages = Math.max(1, Math.ceil(stories.length / itemsPerPage));
+  const paginatedStories = stories.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   const formatDate = (dateInput: Date | string) => {
     try {
@@ -50,7 +62,7 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
       >
         <div className="max-w-4xl mx-auto px-4 text-center space-y-3">
           <h1 className="text-4xl sm:text-6xl font-display font-extrabold tracking-tight text-white drop-shadow-md">
-            Stories
+            {pageTitle}
           </h1>
           <p className="text-sm sm:text-base text-emerald-100/90 font-light max-w-xl mx-auto">
             Inspiring accounts of grassroots transformation, child education, daily nutrition, and community empowerment across Andhra Pradesh &amp; Telangana.
@@ -58,11 +70,35 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
         </div>
       </section>
 
+      {/* OPTIONAL IMPACT METRICS STRIP WHEN VIEWING /impact */}
+      {metrics && metrics.length > 0 && (
+        <section className="py-12 bg-[#f4f8f5] border-b border-slate-200" aria-label="Verified Impact Metrics">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {metrics.map((m) => (
+                <div key={m.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{m.label}</span>
+                    {m.verified && (
+                      <span className="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        Verified
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-3xl font-black font-display text-[#114227]">{m.value}</div>
+                  {m.description && <p className="text-xs text-slate-500 leading-relaxed">{m.description}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 2. STORIES LISTING SECTION (Matching Screenshot 1 & Screenshot 2) */}
       <section className="py-16 sm:py-24 bg-white" aria-label="Impact Stories Feed">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
-          {stories.map((story, idx) => (
+          {paginatedStories.map((story, idx) => (
             <div key={story.id} className="space-y-12">
               <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
@@ -116,86 +152,46 @@ export default function StoriesClient({ stories }: StoriesClientProps) {
               </article>
 
               {/* Light Blue Horizontal Divider Line matching Screenshot 1 & 2 */}
-              {idx < stories.length - 1 && (
+              {idx < paginatedStories.length - 1 && (
                 <div className="w-full h-[2px] bg-[#93c5fd]/50 rounded-full my-8"></div>
               )}
             </div>
           ))}
 
-          {/* 3. PAGINATION BAR (Matching Screenshot 2 exact bottom controls) */}
+          {/* 3. PAGINATION BAR */}
           <div className="pt-12 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-6">
-            
-            {/* Left Count Indicator matching Screenshot 2: "1 - 5 of 233" */}
             <div className="text-sm text-slate-600 font-semibold font-sans">
-              1 - 5 of {totalStoriesCount}
+              Showing {stories.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} - {Math.min(currentPage * itemsPerPage, stories.length)} of {stories.length} stories
             </div>
 
-            {/* Pagination Controls matching Screenshot 2 */}
-            <div className="flex items-center space-x-2">
-              <button
-                type="button"
-                onClick={() => setCurrentPage(1)}
-                className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  currentPage === 1
-                    ? "bg-[#2563eb] text-white shadow-md"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                1
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrentPage(2)}
-                className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  currentPage === 2
-                    ? "bg-[#2563eb] text-white shadow-md"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                2
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrentPage(3)}
-                className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  currentPage === 3
-                    ? "bg-[#2563eb] text-white shadow-md"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                3
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrentPage(4)}
-                className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center text-xs font-bold transition-all"
-              >
-                4
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrentPage(5)}
-                className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center text-xs font-bold transition-all"
-              >
-                5
-              </button>
-              
-              <span className="text-slate-400 font-bold px-1">...</span>
+            {totalPages > 1 && (
+              <div className="flex items-center space-x-2">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+                      currentPage === pageNum
+                        ? "bg-[#2563eb] text-white shadow-md"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
 
-              <button
-                type="button"
-                className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 flex items-center justify-center text-xs font-bold transition-all"
-              >
-                47
-              </button>
-
-              <button
-                type="button"
-                className="flex items-center gap-1 text-xs font-bold text-[#2563eb] hover:underline pl-2"
-              >
-                Next <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+                {currentPage < totalPages && (
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    className="flex items-center gap-1 text-xs font-bold text-[#2563eb] hover:underline pl-2"
+                  >
+                    Next <ChevronRight className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            )}
 
           </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Heart, CheckCircle, CreditCard, ChevronRight, ChevronLeft, FileText, Printer, AlertTriangle, ShieldCheck } from "lucide-react";
 
 type Step = 1 | 2 | 3 | 4 | 5;
@@ -20,6 +20,12 @@ export default function DonatePageClient() {
   const [amount, setAmount] = useState<string>("2500");
   const [customAmount, setCustomAmount] = useState<string>("");
   const [purpose, setPurpose] = useState<string>("Where Needed Most");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("purpose");
+    if (p) setPurpose(p);
+  }, []);
   const [name, setName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");

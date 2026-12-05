@@ -16,6 +16,10 @@ export default async function HomePage() {
 
   const metrics = await prisma.metric.findMany();
 
+  const galleryImages = await prisma.galleryImage.findMany({
+    orderBy: { order: "asc" },
+  });
+
   const rawSiteContent = await prisma.siteContent.findMany();
   const siteContent = rawSiteContent.reduce((acc, curr) => {
     try {
@@ -31,6 +35,7 @@ export default async function HomePage() {
       programs={programs}
       stories={stories}
       metrics={metrics}
+      galleryImages={galleryImages}
       siteContent={siteContent}
     />
   );

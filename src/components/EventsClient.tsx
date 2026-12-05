@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import { Calendar, Clock, Globe, Users, CheckCircle, ArrowRight, MapPin, Heart, Share2, X, Check } from "lucide-react";
 import DonateModal from "./DonateModal";
+import { submitContactForm } from "@/app/actions/contact";
 
 interface Speaker {
   name: string;
@@ -11,17 +12,36 @@ interface Speaker {
   imageUrl: string;
 }
 
-interface EventsClientProps {
-  siteContent?: any;
+interface EventRecord {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  location: string;
+  description: string;
+  speakerName?: string | null;
+  speakerRole?: string | null;
+  imageUrl?: string | null;
+  registrationLink?: string | null;
+  status: string;
 }
 
-export default function EventsClient({ siteContent }: EventsClientProps) {
+interface EventsClientProps {
+  siteContent?: any;
+  events?: EventRecord[];
+}
+
+export default function EventsClient({ siteContent, events: dbEvents }: EventsClientProps) {
   const [isDonateOpen, setIsDonateOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  const [registerEventTitle, setRegisterEventTitle] = useState("Global Connections, Local Action Community Gathering 2026");
   const [registerSuccess, setRegisterSuccess] = useState(false);
+  const [registerError, setRegisterError] = useState<string | null>(null);
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
+  const [regPhone, setRegPhone] = useState("");
   const [regRole, setRegRole] = useState("Local Leader");
+  const [isPending, startTransition] = useTransition();
 
   const speakersData = siteContent?.events_speakers;
   const speakersSectionTitle = speakersData?.sectionTitle || "Keynote Speakers & Foundation Leadership";
@@ -42,31 +62,65 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
     ? speakersData.speakers
     : defaultSpeakers;
 
-  const upcomingEvents = [
+  const defaultUpcomingEvents: EventRecord[] = [
     {
+      id: "default-1",
       title: "Global Connections, Local Action Community Gathering 2026",
       date: "FRIDAY, 17 JULY 2026",
-      type: "Hybrid Global Summit",
+      category: "CONFERENCE",
       location: "Online & Regional Local Hubs",
+      description: "Connecting local and regional leaders across South India to strengthen family preservation and child welfare initiatives.",
+      status: "UPCOMING",
     },
     {
+      id: "default-2",
       title: "Annual Refresh Camp & Foster Family Rest Retreat",
       date: "15 - 22 AUGUST 2026",
-      type: "In-Person Camp",
-      location: "Camp Center & Regional Outposts",
+      category: "REGIONAL_GATHERING",
+      location: "Narsipatnam & Visakhapatnam Camp Center",
+      description: "Seven-day empowerment retreat providing educational mentoring, health checkups, and community care for children and caregivers.",
+      status: "UPCOMING",
     },
     {
-      title: "South Asia Child Rights & Family Reunification Forum",
+      id: "default-3",
+      title: "South India Child Rights & Family Reunification Forum",
       date: "10 SEPTEMBER 2026",
-      type: "Regional Workshop",
+      category: "WORKSHOP",
       location: "Hyderabad & Virtual Stream",
+      description: "Multi-stakeholder leadership forum uniting NGOs, educators, and social workers on grassroots child protection strategies.",
+      status: "UPCOMING",
     },
   ];
+
+  const upcomingEvents = dbEvents && dbEvents.length > 0 ? dbEvents : defaultUpcomingEvents;
+
+  const openRegistrationModal = (eventTitle: string) => {
+    setRegisterEventTitle(eventTitle);
+    setRegisterSuccess(false);
+    setRegisterError(null);
+    setIsRegisterOpen(true);
+  };
 
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!regName || !regEmail) return;
-    setRegisterSuccess(true);
+    setRegisterError(null);
+
+    const formData = new FormData();
+    formData.append("name", regName);
+    formData.append("email", regEmail);
+    formData.append("phone", regPhone);
+    formData.append("purpose", "EVENT_REGISTRATION");
+    formData.append("message", `Event Registration for: ${registerEventTitle}\nRole / Organization: ${regRole}`);
+
+    startTransition(async () => {
+      const result = await submitContactForm(null, formData);
+      if (result.success) {
+        setRegisterSuccess(true);
+      } else {
+        setRegisterError(result.error || "Could not submit registration. Please try again.");
+      }
+    });
   };
 
   return (
@@ -169,7 +223,7 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
                 <div className="pt-2 flex flex-wrap gap-4">
                   <button
                     type="button"
-                    onClick={() => setIsRegisterOpen(true)}
+                    onClick={() => openRegistrationModal("Global Connections, Local Action Community Gathering 2026")}
                     className="px-8 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-sm shadow-md transition-all scale-105 active:scale-95"
                   >
                     Register for Next Gathering
@@ -368,34 +422,70 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {upcomingEvents.map((ev, i) => (
-              <div key={i} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6 hover:shadow-md transition-all">
-                <div className="space-y-4">
-                  <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    {ev.type}
-                  </span>
-                  <h3 className="text-lg font-bold font-display text-slate-900 leading-tight">
-                    {ev.title}
-                  </h3>
-                  <div className="space-y-2 text-xs text-slate-600 font-medium">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-[#2563eb]" />
-                      <span>{ev.date}</span>
+            {upcomingEvents.map((ev) => (
+              <div key={ev.id} className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
+                <div>
+                  {ev.imageUrl && (
+                    <div className="h-44 overflow-hidden border-b border-slate-100">
+                      <img src={ev.imageUrl} alt={ev.title} className="w-full h-full object-cover" loading="lazy" />
                     </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-emerald-600" />
-                      <span>{ev.location}</span>
+                  )}
+                  <div className="p-8 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {ev.category.replace(/_/g, " ")}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        {ev.status}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold font-display text-slate-900 leading-tight">
+                      {ev.title}
+                    </h3>
+                    {ev.description && (
+                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                        {ev.description}
+                      </p>
+                    )}
+                    <div className="space-y-2 text-xs text-slate-600 font-medium pt-1">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-[#2563eb] flex-shrink-0" />
+                        <span>{ev.date}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                        <span>{ev.location}</span>
+                      </div>
+                      {ev.speakerName && (
+                        <div className="flex items-center gap-2 text-slate-700">
+                          <Users className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                          <span>Speaker: {ev.speakerName}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setIsRegisterOpen(true)}
-                  className="w-full py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs shadow-sm transition-all"
-                >
-                  Register Now
-                </button>
+                <div className="px-8 pb-8">
+                  {ev.registrationLink ? (
+                    <a
+                      href={ev.registrationLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block text-center w-full py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs shadow-sm transition-all"
+                    >
+                      Register Now
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openRegistrationModal(ev.title)}
+                      className="w-full py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs shadow-sm transition-all"
+                    >
+                      Register Now
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -419,10 +509,16 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
 
             {!registerSuccess ? (
               <form onSubmit={handleRegisterSubmit} className="space-y-5">
-                <div className="space-y-1">
+                <div className="space-y-1 pr-6">
                   <h3 className="text-xl font-bold font-display text-[#114227]">Register for Gathering</h3>
-                  <p className="text-xs text-slate-500">Global Connections, Local Action — July 17, 2026</p>
+                  <p className="text-xs text-slate-500">{registerEventTitle}</p>
                 </div>
+
+                {registerError && (
+                  <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3 rounded-xl">
+                    {registerError}
+                  </div>
+                )}
 
                 <div className="space-y-3 text-xs">
                   <div>
@@ -450,6 +546,17 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
                   </div>
 
                   <div>
+                    <label className="block font-semibold text-slate-600 mb-1">Phone Number</label>
+                    <input
+                      type="tel"
+                      value={regPhone}
+                      onChange={(e) => setRegPhone(e.target.value)}
+                      placeholder="e.g. +91 98765 43210"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-600"
+                    />
+                  </div>
+
+                  <div>
                     <label className="block font-semibold text-slate-600 mb-1">Your Role / Organization</label>
                     <select
                       value={regRole}
@@ -466,9 +573,10 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs shadow-md transition-all"
+                  disabled={isPending}
+                  className="w-full py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs shadow-md transition-all disabled:opacity-50"
                 >
-                  Confirm Registration
+                  {isPending ? "Submitting Registration..." : "Confirm Registration"}
                 </button>
               </form>
             ) : (
@@ -479,7 +587,7 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
                 <div>
                   <h3 className="text-xl font-bold text-[#114227]">Registration Confirmed!</h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Thank you {regName}. An event access code and calendar invite have been sent to <strong>{regEmail}</strong>.
+                    Thank you {regName}. Your registration for <strong>{registerEventTitle}</strong> has been logged for <strong>{regEmail}</strong>.
                   </p>
                 </div>
                 <button
@@ -489,6 +597,7 @@ export default function EventsClient({ siteContent }: EventsClientProps) {
                     setRegisterSuccess(false);
                     setRegName("");
                     setRegEmail("");
+                    setRegPhone("");
                   }}
                   className="w-full py-3 rounded-full bg-[#114227] text-white font-bold text-xs"
                 >

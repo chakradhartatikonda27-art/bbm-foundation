@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Calendar, Plus, Edit2, Trash2, X, Check, MapPin, User, Link as LinkIcon, Sparkles } from "lucide-react";
+import ImageUploadInput from "@/components/ImageUploadInput";
 
 interface EventItem {
   id: string;
@@ -362,12 +363,20 @@ export default function EventsAdminClient({ initialEvents }: EventsAdminClientPr
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Image URL</label>
+                <ImageUploadInput
+                  label="Event Banner Image"
+                  value={imageUrl}
+                  onChange={(url) => setImageUrl(url)}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Registration Link (Optional)</label>
                 <input
                   type="text"
-                  value={imageUrl}
-                  onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="https://images.unsplash.com/..."
+                  value={registrationLink}
+                  onChange={(e) => setRegistrationLink(e.target.value)}
+                  placeholder="Leave blank to use built-in registration form"
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-300 focus:border-emerald-500 focus:outline-none"
                 />
               </div>

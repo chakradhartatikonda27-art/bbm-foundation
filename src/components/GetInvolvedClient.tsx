@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { Heart, Users, Handshake, CheckCircle, AlertTriangle } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 import Link from "next/link";
@@ -10,11 +10,33 @@ export default function GetInvolvedClient() {
   const [isPending, startTransition] = useTransition();
   const [state, setState] = useState<{ success: boolean; error: string | null } | null>(null);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    if (tab === "partner") {
+      setActiveTab("partner");
+    } else if (tab === "volunteer") {
+      setActiveTab("volunteer");
+    }
+  }, []);
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setState(null);
     const form = e.currentTarget;
     const formData = new FormData(form);
+
+    const skills = (formData.get("skills-input") as string)?.trim();
+    const location = (formData.get("location-input") as string)?.trim();
+    const rawMsg = (formData.get("message") as string) || "";
+    const extraLines = [
+      skills ? `Skills / Area: ${skills}` : "",
+      location ? `Headquarters / Location: ${location}` : "",
+    ].filter(Boolean);
+
+    if (extraLines.length > 0) {
+      formData.set("message", `${extraLines.join("\n")}\n\n${rawMsg}`);
+    }
 
     startTransition(async () => {
       const result = await submitContactForm(null, formData);

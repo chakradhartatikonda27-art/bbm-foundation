@@ -53,7 +53,7 @@ export default function SiteContentClient({ initialContent }: SiteContentClientP
     primaryCtaLink: initialContent?.hero?.primaryCtaLink || "/donate",
     secondaryCtaText: initialContent?.hero?.secondaryCtaText || "Explore Our Work",
     secondaryCtaLink: initialContent?.hero?.secondaryCtaLink || "/our-work",
-    backgroundImage: initialContent?.hero?.backgroundImage || "/real-photos/bbm-community-prayer-meal.jpg",
+    backgroundImage: initialContent?.hero?.backgroundImage || "/real-photos/bbm-swarna-nandi-award-2026.jpg",
   });
 
   // 3. Quick Action Cards Form

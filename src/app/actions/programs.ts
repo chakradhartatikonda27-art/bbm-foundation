@@ -29,6 +29,7 @@ export async function createProgram(formData: FormData) {
 
     revalidatePath("/");
     revalidatePath("/our-work");
+    revalidatePath("/admin/programs");
     return { success: true };
   } catch (err) {
     console.error("Create program database error:", err);
@@ -63,6 +64,7 @@ export async function updateProgram(id: string, formData: FormData) {
 
     revalidatePath("/");
     revalidatePath("/our-work");
+    revalidatePath("/admin/programs");
     return { success: true };
   } catch (err) {
     console.error("Update program database error:", err);
@@ -80,6 +82,7 @@ export async function deleteProgram(id: string) {
 
     revalidatePath("/");
     revalidatePath("/our-work");
+    revalidatePath("/admin/programs");
     return { success: true };
   } catch (err) {
     console.error("Delete program database error:", err);

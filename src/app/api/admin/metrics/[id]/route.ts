@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -24,6 +25,10 @@ export async function PUT(
       data: body,
     });
 
+    revalidatePath("/");
+    revalidatePath("/impact");
+    revalidatePath("/admin/metrics");
+
     return NextResponse.json({ success: true, metric: updated });
   } catch {
     return NextResponse.json({ error: "Failed to update metric" }, { status: 500 });
@@ -45,6 +50,10 @@ export async function DELETE(
     }
 
     await prisma.metric.delete({ where: { id } });
+
+    revalidatePath("/");
+    revalidatePath("/impact");
+    revalidatePath("/admin/metrics");
 
     return NextResponse.json({ success: true });
   } catch {

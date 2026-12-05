@@ -84,7 +84,7 @@ export default function ImageUploadInput({
       // 2. Set the compressed image immediately so preview and form value update
       onChange(compressedDataUrl);
 
-      // 3. Optional background server upload API ping
+      // 3. Optional background server upload API ping (only use returned URL if it's a persisted path, never overwrite compressed data URL with oversized raw data URL)
       try {
         const formData = new FormData();
         formData.append("file", file);
@@ -96,7 +96,7 @@ export default function ImageUploadInput({
 
         if (res.ok) {
           const data = await res.json();
-          if (data.success && data.url) {
+          if (data.success && data.url && !data.url.startsWith("data:")) {
             onChange(data.url);
           }
         }

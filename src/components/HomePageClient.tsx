@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Heart, ChevronDown, BarChart3, Users, BookOpen, Megaphone, ArrowRight, Camera, Sparkles } from "lucide-react";
+import { Heart, ChevronDown, ChevronLeft, ChevronRight, BarChart3, Users, BookOpen, Megaphone, ArrowRight, Camera, Sparkles } from "lucide-react";
 import DonateModal from "./DonateModal";
 import PaymentScannerSection from "./PaymentScannerSection";
 
@@ -32,16 +32,26 @@ interface Metric {
   verified: boolean;
 }
 
+interface GalleryItem {
+  id: string;
+  title: string;
+  category: string;
+  imageUrl: string;
+  order: number;
+}
+
 interface HomePageClientProps {
   programs: Program[];
   stories: Story[];
   metrics: Metric[];
+  galleryImages?: GalleryItem[];
   siteContent?: Record<string, any>;
 }
 
-export default function HomePageClient({ programs, stories, metrics, siteContent }: HomePageClientProps) {
+export default function HomePageClient({ programs, stories, metrics, galleryImages: dbGalleryImages, siteContent }: HomePageClientProps) {
   const [isDonateOpen, setIsDonateOpen] = useState(false);
   const [selectedPurpose, setSelectedPurpose] = useState<string>("Where Needed Most");
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
 
   const openDonate = (purpose?: string) => {
     if (purpose) setSelectedPurpose(purpose);
@@ -49,14 +59,55 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
   };
 
   const heroData = siteContent?.hero;
+  const heroBadge = heroData?.badge || "Instant & Direct Impact";
   const heroTitle = heroData?.title || "YOU CAN PLAY A VITAL ROLE IN ATTAINING A WORLD WITHOUT ORPHANS";
   const heroHighlight = heroData?.highlight || "VITAL";
-  const heroSubtitle = heroData?.subtitle || "Everything we do together multiplies, so with your participation, millions of children can grow up in strong families and know their identity with a loving future.";
-  const heroBgImage = heroData?.backgroundImage || "/real-photos/bbm-community-prayer-meal.jpg";
+  const heroSubtitle = heroData?.subtitle || "Partnering with tribal, rural, and underprivileged communities across Andhra Pradesh and South India so millions of children grow up in safe families with quality education.";
+  const heroBgImage = heroData?.backgroundImage || "";
   const heroPrimaryCtaText = heroData?.primaryCtaText || "I Want To Support Now";
   const heroPrimaryCtaLink = heroData?.primaryCtaLink || "/donate";
-  const heroSecondaryCtaText = heroData?.secondaryCtaText || "Explore Services";
+  const heroSecondaryCtaText = heroData?.secondaryCtaText || "Explore Our Work";
   const heroSecondaryCtaLink = heroData?.secondaryCtaLink || "#understanding-cause";
+
+  const baseHeroSlides = [
+    {
+      url: "/real-photos/bbm-swarna-nandi-award-2026.jpg",
+      caption: "State-Level Recognition — Swarna Nandi Awards 2026, Hyderabad",
+    },
+    {
+      url: "/real-photos/bbm-rural-child-education-smile.jpg",
+      caption: "Prerna Child Education & Study Kits — Narsipatnam, Andhra Pradesh",
+    },
+    {
+      url: "/real-photos/bbm-dining-hall-free-meal-drive.jpg",
+      caption: "Daily Wholesome Meals & Nutrition Support — Care Campus",
+    },
+    {
+      url: "/real-photos/bbm-jntu-kakinada-conference.jpg",
+      caption: "Human Rights & Child Advocacy Conference — JNTU Kakinada",
+    },
+    {
+      url: "/real-photos/bbm-courtyard-learning-center.jpg",
+      caption: "Grassroots Courtyard Learning Center — Rural Andhra Pradesh",
+    },
+  ];
+
+  const isLegacyBg = !heroBgImage || heroBgImage.includes("upload.wikimedia") || heroBgImage.includes("unsplash");
+  const heroSlides = (!isLegacyBg && !baseHeroSlides.some((s) => s.url === heroBgImage))
+    ? [{ url: heroBgImage, caption: "BBM Foundation — Empowering Communities Across South India" }, ...baseHeroSlides]
+    : (!isLegacyBg
+        ? [
+            baseHeroSlides.find((s) => s.url === heroBgImage)!,
+            ...baseHeroSlides.filter((s) => s.url !== heroBgImage),
+          ]
+        : baseHeroSlides);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
 
   const cardsData = siteContent?.action_cards || [
     { title: "Helping Orphans Through Action", subtitle: "Learn more about our family-strengthening programs & learning communities.", buttonText: "I want to act right now", link: "/get-involved" },
@@ -77,7 +128,7 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
   const calloutRole = calloutData?.authorRole || "President & Managing Trustee";
   const calloutBgImage = calloutData?.bgImage || "/real-photos/bbm-swarna-nandi-award-2026.jpg";
 
-  const galleryImages = [
+  const defaultGalleryImages = [
     {
       title: "Prerna Child Literacy & Study Drive",
       category: "Narsipatnam, Andhra Pradesh",
@@ -140,18 +191,69 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
     },
   ];
 
+  const galleryImages =
+    dbGalleryImages && dbGalleryImages.length > 0
+      ? dbGalleryImages.map((item) => ({
+          title: item.title,
+          category: item.category,
+          img: item.imageUrl,
+        }))
+      : defaultGalleryImages;
+
   return (
     <div className="flex flex-col w-full animate-fade-up bg-white">
-      {/* 1. HERO SECTION (Fullscreen kids banner, VITAL highlighted in green, frosted text overlay box) */}
-      <section 
-        className="relative min-h-[85vh] sm:min-h-[90vh] -mt-20 pt-32 pb-24 sm:pt-40 sm:pb-28 flex flex-col justify-between items-center text-white bg-cover bg-center"
-        style={{ 
-          backgroundImage: `linear-gradient(to bottom, rgba(15, 30, 20, 0.55), rgba(15, 30, 20, 0.75)), url('${heroBgImage}')`
-        }}
+      {/* 1. HERO SECTION (Professional Rotating Backdrop Showcase + Executive Card) */}
+      <section
+        className="relative min-h-[86vh] sm:min-h-[92vh] -mt-20 pt-32 pb-16 sm:pt-36 sm:pb-20 flex flex-col justify-between items-center text-white overflow-hidden bg-slate-950"
         aria-label="Introduction Hero"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 mt-10">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight uppercase leading-[1.15] drop-shadow-lg max-w-5xl mx-auto">
+        {/* Auto-Rotating Full-Bleed Background Photography */}
+        {heroSlides.map((slide, idx) => (
+          <div
+            key={slide.url}
+            className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out ${
+              idx === heroSlideIdx ? "opacity-100 scale-100" : "opacity-0 scale-105 pointer-events-none"
+            }`}
+            style={{ backgroundImage: `url('${slide.url}')` }}
+            aria-hidden={idx !== heroSlideIdx}
+          />
+        ))}
+
+        {/* Rich Editorial Gradient Overlay for Contrast & Polish */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(8, 22, 14, 0.72) 0%, rgba(10, 28, 18, 0.56) 48%, rgba(7, 20, 12, 0.88) 100%)",
+          }}
+        />
+
+        {/* Subtle Hero Navigation Arrows (Desktop) */}
+        <button
+          type="button"
+          onClick={() => setHeroSlideIdx((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+          aria-label="Previous hero highlight"
+          className="hidden md:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 border border-white/20 text-white items-center justify-center backdrop-blur-md transition-all"
+        >
+          <ChevronLeft className="w-5 h-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setHeroSlideIdx((prev) => (prev + 1) % heroSlides.length)}
+          aria-label="Next hero highlight"
+          className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 border border-white/20 text-white items-center justify-center backdrop-blur-md transition-all"
+        >
+          <ChevronRight className="w-5 h-5" />
+        </button>
+
+        {/* Foreground Content */}
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7 mt-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 backdrop-blur-md text-emerald-200 text-xs font-extrabold uppercase tracking-widest shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+            <span>{heroBadge}</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight uppercase leading-[1.12] drop-shadow-xl max-w-5xl mx-auto">
             {heroTitle.includes(heroHighlight) ? (
               <>
                 {heroTitle.split(heroHighlight)[0]}
@@ -165,36 +267,69 @@ export default function HomePageClient({ programs, stories, metrics, siteContent
             )}
           </h1>
 
-          <div className="max-w-3xl mx-auto bg-white p-6 sm:p-9 rounded-[2.5rem] shadow-2xl text-slate-800 border border-slate-100 transform hover:scale-[1.01] transition-all">
-            <p className="text-base sm:text-xl font-medium text-slate-700 leading-relaxed font-sans">
+          <div className="max-w-3xl mx-auto bg-white/95 backdrop-blur-md p-6 sm:p-8 rounded-[2.25rem] shadow-2xl text-slate-800 border border-white/60 transform hover:scale-[1.01] transition-all">
+            <p className="text-base sm:text-lg font-medium text-slate-700 leading-relaxed font-sans">
               {heroSubtitle}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => openDonate("Child & Family Support")}
-                className="px-8 py-3.5 rounded-full text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-600/30 transition-all scale-105 active:scale-95 flex items-center gap-2"
-              >
-                <Heart className="w-4 h-4 fill-current" />
-                I Want To Support Now
-              </button>
-              <a
-                href="#understanding-cause"
+              {heroPrimaryCtaLink === "/donate" || !heroPrimaryCtaLink ? (
+                <button
+                  type="button"
+                  onClick={() => openDonate("Child & Family Support")}
+                  className="px-8 py-3.5 rounded-full text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-600/30 transition-all scale-105 active:scale-95 flex items-center gap-2"
+                >
+                  <Heart className="w-4 h-4 fill-current" />
+                  {heroPrimaryCtaText}
+                </button>
+              ) : (
+                <Link
+                  href={heroPrimaryCtaLink}
+                  className="px-8 py-3.5 rounded-full text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-600/30 transition-all scale-105 active:scale-95 flex items-center gap-2"
+                >
+                  <Heart className="w-4 h-4 fill-current" />
+                  {heroPrimaryCtaText}
+                </Link>
+              )}
+
+              <Link
+                href={heroSecondaryCtaLink || "#understanding-cause"}
                 className="px-6 py-3.5 rounded-full text-sm font-bold bg-slate-100 hover:bg-white text-slate-800 transition-all border border-slate-200"
               >
-                Explore Services
-              </a>
+                {heroSecondaryCtaText}
+              </Link>
             </div>
           </div>
         </div>
 
-        <a
-          href="#understanding-cause"
-          className="mb-4 w-12 h-12 rounded-full bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 border border-emerald-400/40 flex items-center justify-center transition-all animate-bounce"
-          aria-label="Scroll to services"
-        >
-          <ChevronDown className="w-6 h-6" />
-        </a>
+        {/* Bottom Caption Pill, Slide Indicators & Scroll Cue */}
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 mt-8 flex flex-col items-center gap-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs text-slate-200 font-medium">
+            <Camera className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+            <span>{heroSlides[heroSlideIdx]?.caption}</span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {heroSlides.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setHeroSlideIdx(idx)}
+                aria-label={`View slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  idx === heroSlideIdx ? "w-7 bg-emerald-400" : "w-2 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
+
+          <a
+            href="#understanding-cause"
+            className="w-11 h-11 rounded-full bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 border border-emerald-400/40 flex items-center justify-center transition-all animate-bounce"
+            aria-label="Scroll to services"
+          >
+            <ChevronDown className="w-5 h-5" />
+          </a>
+        </div>
       </section>
 
       {/* 2. UNDERSTANDING THE ORPHAN CRISIS / SERVICE PILLARS (Enhanced with Card Header Photos) */}

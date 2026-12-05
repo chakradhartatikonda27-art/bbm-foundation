@@ -37,7 +37,7 @@ const siteContentData = [
       primaryCtaLink: "/donate",
       secondaryCtaText: "Explore Our Work",
       secondaryCtaLink: "/our-work",
-      backgroundImage: "/real-photos/bbm-community-prayer-meal.jpg"
+      backgroundImage: "/real-photos/bbm-swarna-nandi-award-2026.jpg"
     })
   },
   {
@@ -273,6 +273,9 @@ async function main() {
   await prisma.user.deleteMany({});
   await prisma.program.deleteMany({});
   await prisma.story.deleteMany({});
+  await prisma.event.deleteMany({});
+  await prisma.galleryImage.deleteMany({});
+  await prisma.resource.deleteMany({});
   await prisma.metric.deleteMany({});
   await prisma.teamMember.deleteMany({});
   await prisma.document.deleteMany({});
@@ -470,6 +473,127 @@ async function main() {
 
   for (const metric of metrics) {
     await prisma.metric.create({ data: metric });
+  }
+
+  // Create Events & Gatherings
+  const eventsData = [
+    {
+      title: "Global Connections, Local Action Community Gathering 2026",
+      category: "CONFERENCE",
+      date: "FRIDAY, 17 JULY 2026",
+      location: "Hyderabad & Regional Local Hubs",
+      description: "Connecting local and regional leaders across South India to strengthen family preservation, foster support, and child welfare initiatives.",
+      speakerName: "Dr. B. Giribabu",
+      speakerRole: "President & Managing Trustee",
+      imageUrl: "/real-photos/bbm-foundation-leadership-conclave.jpg",
+      status: "UPCOMING",
+    },
+    {
+      title: "Annual Refresh Camp & Child Education Retreat",
+      category: "REGIONAL_GATHERING",
+      date: "15 - 22 AUGUST 2026",
+      location: "Narsipatnam & Visakhapatnam Camp Center",
+      description: "Seven-day empowerment retreat providing educational mentoring, health checkups, and community care for children and caregivers.",
+      speakerName: "Praveen Gomez",
+      speakerRole: "Implementation & Field Director",
+      imageUrl: "/real-photos/bbm-dining-hall-free-meal-drive.jpg",
+      status: "UPCOMING",
+    },
+    {
+      title: "South India Child Rights & Advocacy Forum",
+      category: "WORKSHOP",
+      date: "10 SEPTEMBER 2026",
+      location: "JNTU Kakinada & Virtual Stream",
+      description: "Multi-stakeholder leadership forum uniting NGOs, educators, and social workers on grassroots child protection strategies.",
+      speakerName: "Sri M.V. Prasad",
+      speakerRole: "Trustee — Governance & Outreach",
+      imageUrl: "/real-photos/bbm-jntu-kakinada-conference.jpg",
+      status: "UPCOMING",
+    },
+  ];
+
+  for (const ev of eventsData) {
+    await prisma.event.create({ data: ev });
+  }
+
+  // Create Photo Gallery Images
+  const galleryData = [
+    { title: "Prerna Child Literacy & Study Drive", category: "Narsipatnam, Andhra Pradesh", imageUrl: "/real-photos/bbm-rural-child-education-smile.jpg", order: 1 },
+    { title: "Daily Nutritious Food & Egg Support", category: "Community Nutrition Initiative, AP", imageUrl: "/real-photos/bbm-nutrition-meal-distribution.jpg", order: 2 },
+    { title: "Mega Dining Hall Free Meal Drive", category: "Nutrition & Care Facility, AP", imageUrl: "/real-photos/bbm-dining-hall-free-meal-drive.jpg", order: 3 },
+    { title: "Village Elders & Leadership Training", category: "Grassroots Advocacy & Protection", imageUrl: "/real-photos/bbm-village-elders-training-session.jpg", order: 4 },
+    { title: "Values, Hope & Pre-Meal Prayer Circle", category: "Child Care & Character Mentorship", imageUrl: "/real-photos/bbm-community-prayer-meal.jpg", order: 5 },
+    { title: "Swarna Nandi Awards 2026 Recognition", category: "Hyderabad, Telangana", imageUrl: "/real-photos/bbm-swarna-nandi-award-2026.jpg", order: 6 },
+    { title: "Narsipatnam Community Conclave", category: "Govt Junior College, Narsipatnam", imageUrl: "/real-photos/bbm-narsipatnam-felicitation.jpg", order: 7 },
+    { title: "Rural Women & Family Empowerment", category: "Community Outreach & Kinship Support", imageUrl: "/real-photos/bbm-rural-community-gathering.jpg", order: 8 },
+    { title: "BBM Foundation Family & Staff Gathering", category: "State Headquarters & Volunteer Team", imageUrl: "/real-photos/bbm-team-gathering-celebration.jpg", order: 9 },
+    { title: "JNTU Kakinada Awareness Conference", category: "Rights, Child Protection & Advocacy", imageUrl: "/real-photos/bbm-jntu-kakinada-conference.jpg", order: 10 },
+    { title: "National Leadership & Delegate Convention", category: "Hyderabad, Telangana", imageUrl: "/real-photos/bbm-national-convention-team.jpg", order: 11 },
+    { title: "Independence Day Community Outreach", category: "Patriotic Fellowship & Elders Support", imageUrl: "/real-photos/bbm-independence-day-community-outreach.jpg", order: 12 },
+  ];
+
+  for (const img of galleryData) {
+    await prisma.galleryImage.create({ data: img });
+  }
+
+  // Create Resources & E-Learning Modules
+  const resourcesData = [
+    {
+      title: "BBM Child Care & Rural Community Mentorship Manual",
+      category: "COMMUNITY",
+      description: "Practical handbook for community leaders, schools, and local coordinators on organizing nutrition drives and after-school support circles.",
+      linkUrl: "/resources/e-learning",
+      format: "GUIDE",
+      featured: true,
+    },
+    {
+      title: "Child Protection Day & Rights Awareness Toolkit",
+      category: "PROTECTION_DAY",
+      description: "Comprehensive briefing slides, parent outreach checklists, and village awareness templates for Child Protection Day programs.",
+      linkUrl: "/get-involved",
+      format: "PDF",
+      featured: true,
+    },
+    {
+      title: "Hope Groups — Caregiver & Family Resilience Circle Guide",
+      category: "HOPE_GROUPS",
+      description: "Facilitator framework for leading peer-support circles for single mothers, kinship caregivers, and tribal community families.",
+      linkUrl: "/get-involved",
+      format: "GUIDE",
+      featured: true,
+    },
+    {
+      title: "Grassroots Leadership & Family Preservation Training",
+      category: "E_LEARNING",
+      description: "Interactive training curriculum covering field outreach, student scholarship tracking, and community coordination across Andhra Pradesh & Telangana.",
+      linkUrl: "/resources/e-learning",
+      format: "COURSE",
+      featured: true,
+    },
+    {
+      title: "Swarna Nandi Awards 2026 & Field Impact Documentary",
+      category: "VIDEO",
+      description: "Highlights from BBM Foundation's humanitarian recognition ceremony in Hyderabad and daily nutrition drives in Narsipatnam.",
+      linkUrl: "/stories",
+      format: "VIDEO",
+      featured: true,
+    },
+  ];
+
+  for (const res of resourcesData) {
+    await prisma.resource.create({ data: res });
+  }
+
+  // Create Statutory Documents
+  const docsData = [
+    { title: "Certificate of Incorporation & Section 8 Compliance", category: "LEGAL", publishedYear: 2023 },
+    { title: "Income Tax PAN & Statutory Exemption Record (AAFTB3316H)", category: "FINANCIAL", publishedYear: 2026 },
+    { title: "Annual Social Impact & Nutrition Drive Audit Report", category: "ANNUAL", publishedYear: 2026 },
+    { title: "Child Safeguarding, Protection & Ethical Code Policy", category: "POLICY", publishedYear: 2026 },
+  ];
+
+  for (const doc of docsData) {
+    await prisma.document.create({ data: doc });
   }
 
   console.log("Seeding completed successfully!");

@@ -31,6 +31,8 @@ export async function createStory(formData: FormData) {
 
     revalidatePath("/");
     revalidatePath("/impact");
+    revalidatePath("/stories");
+    revalidatePath("/admin/stories");
     return { success: true };
   } catch (err) {
     console.error("Create story database error:", err);
@@ -67,6 +69,8 @@ export async function updateStory(id: string, formData: FormData) {
 
     revalidatePath("/");
     revalidatePath("/impact");
+    revalidatePath("/stories");
+    revalidatePath("/admin/stories");
     return { success: true };
   } catch (err) {
     console.error("Update story database error:", err);
@@ -84,6 +88,8 @@ export async function deleteStory(id: string) {
 
     revalidatePath("/");
     revalidatePath("/impact");
+    revalidatePath("/stories");
+    revalidatePath("/admin/stories");
     return { success: true };
   } catch (err) {
     console.error("Delete story database error:", err);

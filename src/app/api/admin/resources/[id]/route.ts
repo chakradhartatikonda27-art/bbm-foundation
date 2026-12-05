@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -24,6 +25,9 @@ export async function PUT(
       data: body,
     });
 
+    revalidatePath("/resources", "layout");
+    revalidatePath("/admin/resources");
+
     return NextResponse.json({ success: true, resource: updated });
   } catch {
     return NextResponse.json({ error: "Failed to update resource" }, { status: 500 });
@@ -45,6 +49,9 @@ export async function DELETE(
     }
 
     await prisma.resource.delete({ where: { id } });
+
+    revalidatePath("/resources", "layout");
+    revalidatePath("/admin/resources");
 
     return NextResponse.json({ success: true });
   } catch {

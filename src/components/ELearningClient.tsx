@@ -16,12 +16,25 @@ interface Course {
   modulesCount: number;
 }
 
-export default function ELearningClient() {
+interface DBResource {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  linkUrl?: string | null;
+  format: string;
+}
+
+interface ELearningClientProps {
+  dbResources?: DBResource[];
+}
+
+export default function ELearningClient({ dbResources }: ELearningClientProps) {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [enrolledSuccess, setEnrolledSuccess] = useState<boolean>(false);
   const [isDonateOpen, setIsDonateOpen] = useState<boolean>(false);
 
-  const courses: Course[] = [
+  const defaultCourses: Course[] = [
     {
       id: "course-1",
       title: "BBM Roadmap Forum Resources and Training",
@@ -59,6 +72,18 @@ export default function ELearningClient() {
       modulesCount: 7,
     },
   ];
+
+  const mappedDbCourses: Course[] = (dbResources || []).map((r) => ({
+    id: r.id,
+    title: r.title,
+    author: `BBM Foundation • ${r.format}`,
+    description: r.description,
+    imageUrl: "/real-photos/bbm-village-elders-training-session.jpg",
+    duration: r.format || "Self-Paced",
+    modulesCount: 5,
+  }));
+
+  const courses: Course[] = [...mappedDbCourses, ...defaultCourses];
 
   return (
     <div className="flex flex-col w-full bg-white animate-fade-up min-h-screen">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageSquare, Mail, Phone, Calendar, ShieldAlert } from "lucide-react";
+import { MessageSquare, Mail, Phone, Calendar, Trash2 } from "lucide-react";
 
 interface ContactMessage {
   id: string;
@@ -18,20 +18,36 @@ interface MessagesClientProps {
 }
 
 export default function MessagesClient({ messages }: MessagesClientProps) {
+  const [messageList, setMessageList] = useState<ContactMessage[]>(messages);
   const [filterPurpose, setFilterPurpose] = useState<string>("ALL");
 
   const filterTabs = [
     { key: "ALL", label: "All Inbox" },
+    { key: "EVENT_REGISTRATION", label: "Event Registrations" },
     { key: "VOLUNTEER", label: "Volunteers" },
     { key: "PARTNERSHIP", label: "Partnerships" },
     { key: "DONATION", label: "Donation Support" },
     { key: "OTHER", label: "General Queries" },
   ];
 
+  const handleDelete = async (id: string) => {
+    if (!confirm("Delete this message?")) return;
+    try {
+      const res = await fetch(`/api/admin/messages/${id}`, { method: "DELETE" });
+      if (res.ok) {
+        setMessageList((prev) => prev.filter((m) => m.id !== id));
+      } else {
+        alert("Failed to delete message.");
+      }
+    } catch {
+      alert("Network error deleting message.");
+    }
+  };
+
   const filteredMessages =
     filterPurpose === "ALL"
-      ? messages
-      : messages.filter((m) => m.purpose === filterPurpose);
+      ? messageList
+      : messageList.filter((m) => m.purpose === filterPurpose);
 
   return (
     <div className="space-y-6">
@@ -100,18 +116,29 @@ export default function MessagesClient({ messages }: MessagesClientProps) {
               </div>
 
               {/* Footer info */}
-              <div className="text-[9px] text-slate-500 flex items-center gap-1 pt-2">
-                <Calendar className="w-3.5 h-3.5 text-slate-600" />
-                <span>
-                  Received on{" "}
-                  {new Date(m.createdAt).toLocaleDateString("en-IN", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </span>
+              <div className="text-[9px] text-slate-500 flex items-center justify-between gap-2 pt-2 border-t border-slate-800/60">
+                <div className="flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-slate-600" />
+                  <span>
+                    Received on{" "}
+                    {new Date(m.createdAt).toLocaleDateString("en-IN", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(m.id)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-950/50 text-rose-300 hover:bg-rose-900 transition-colors text-[10px] font-bold"
+                  title="Delete message"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  Delete
+                </button>
               </div>
             </div>
           ))}

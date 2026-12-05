@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -39,6 +40,10 @@ export async function POST(request: Request) {
         verified: Boolean(verified),
       },
     });
+
+    revalidatePath("/");
+    revalidatePath("/impact");
+    revalidatePath("/admin/metrics");
 
     return NextResponse.json({ success: true, metric }, { status: 201 });
   } catch {

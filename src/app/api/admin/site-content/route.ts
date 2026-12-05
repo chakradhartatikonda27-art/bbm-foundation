@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { decryptSession } from "@/lib/crypto";
 import prisma from "@/lib/db";
@@ -54,6 +55,8 @@ async function handleUpdate(request: Request) {
       update: { content: contentStr },
       create: { key, content: contentStr },
     });
+
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ success: true, data: updated });
   } catch (err: any) {
